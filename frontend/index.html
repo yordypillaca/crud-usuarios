@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Usuarios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <h1 class="topbar-title">Gestión de usuarios</h1>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <section class="card form-card">
+                <h2 class="card-title">Datos del usuario</h2>
+                <form id="userForm" class="user-form">
+                    <input type="hidden" id="userId">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="nombre" required autocomplete="given-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="apellido">Apellido</label>
+                            <input type="text" id="apellido" name="apellido" placeholder="apellido" required autocomplete="family-name">
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="email" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="text" id="telefono" name="telefono" inputmode="numeric" autocomplete="tel" maxlength="9" pattern="[0-9]{9}" placeholder="987654321" required title="Ingresa 9 dígitos">
+                        </div>
+                        <div class="form-group">
+                            <label for="edad">Edad <span class="optional">(opcional)</span></label>
+                            <input type="number" id="edad" name="edad" min="1" max="120" placeholder="—">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Crear usuario</button>
+                        <button type="button" id="cancelBtn" class="btn btn-ghost" hidden>Cancelar edición</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card table-card">
+                <div class="table-card-head">
+                    <h2 class="card-title">Listado</h2>
+                    <span class="badge" id="userCount" aria-live="polite">0 usuarios</span>
+                </div>
+                <div class="table-wrap">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Edad</th>
+                                <th class="th-actions">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

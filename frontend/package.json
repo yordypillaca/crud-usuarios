@@ -1,0 +1,13 @@
+{
+  "name": "crud-usuarios-frontend",
+  "version": "1.0.0",
+  "description": "Frontend para el CRUD de usuarios - HTML/CSS/JS puro",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=8080 --open=index.html",
+    "dev": "live-server --port=8080 --open=index.html"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
